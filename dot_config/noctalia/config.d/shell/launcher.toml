@@ -1,0 +1,58 @@
+# ── Launcher & window switcher ────────────────────────────────────────────────
+# [shell.launcher] · [shell.launcher.providers.*] · [shell.mpris] · [shell.window_switcher]
+#
+# Launcher layout, search, pinned apps, provider trigger words, media-player
+# filtering, and window-switcher appearance/ordering.
+
+[shell.launcher]
+colorize_icons = false              # tint application icons with shell.app_icon_color
+layout = "full"                          # full | simple; simple is search, optional category chips, and results at 560x500
+width = 760                              # full layout: panel width in pixels (560–1200)
+search_position = "top"                  # full layout: top | bottom; whole launcher toolbar position
+default_view   = "recent"                # full layout: recent | pinned | all | categories
+categories = true                        # simple layout: show the category chip row under the search field
+category_icons_only = false             # hide category labels; keep names in hover tooltips
+show_navigation_labels = true           # full layout: show Recent, Pinned, All, Categories, and Providers labels
+show_settings_button = true              # show the Settings shortcut beside search
+show_session_button = true               # show the session-actions shortcut beside search
+show_icons    = true                    # show application icons in launcher results
+show_app_origin_indicator = true        # show package origin indicators on application results
+compact       = false                   # use smaller icons and tighter result rows
+app_grid      = false                   # show grid-capable providers and the provider overview as icon grids
+track_usage   = true                    # record launcher history for Recent and usage-based sorting
+sort_by_usage = true                    # boost frequently used results
+ignore_mouse  = false                   # ignore mouse hover and clicks inside the launcher
+pinned        = []                      # ordered apps in the Pinned view, e.g. ["firefox", "code", "kitty"]
+fetch_exchange_rates = true             # refresh currency rates from third-party sources
+provider_prefix = "/"                     # common prefix character for provider trigger words (e.g. "/" or ".")
+auto_paste = "auto"                       # off | auto | ctrl_v | ctrl_shift_v | shift_insert (copy activations)
+
+# For each provider: prefix = trigger word (empty falls back to its built-in default; triggers on
+# provider_prefix + trigger, e.g. "/emo"). global = true also surfaces it in unprefixed search.
+[shell.launcher.providers.calculator]
+prefix = "calc"
+global = true                           # also show calculator results in unprefixed search
+
+[shell.launcher.providers.emoji]
+prefix = "emo"
+
+[shell.launcher.providers.session]
+prefix = "session"
+global = false                          # set true to include session actions in unprefixed search
+
+[shell.launcher.providers.wallpaper]
+prefix = "wall"
+
+[shell.launcher.providers.windows]
+prefix = "win"
+
+[shell.mpris]
+blacklist = []                      # ignore MPRIS players by bus/identity/desktop entry token
+
+[shell.window_switcher]
+colorize_icons = false              # tint application icons with shell.app_icon_color
+style = "carousel"                  # carousel | compact | grid | icons
+mru = false                         # order windows by most recently used (Alt+Tab) instead of workspace layout
+show_caption = true                 # show window titles and application names below previews
+show_count = true                   # show the current and total window count above the previews
+show_app_icon = true                # show application icons over window previews

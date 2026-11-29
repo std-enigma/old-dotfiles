@@ -1,0 +1,29 @@
+# ── Desktop widgets ───────────────────────────────────────────────────────────
+# [desktop_widgets] · [desktop_widgets.grid] · [desktop_widgets.widget.*]
+#
+# Pin widgets directly onto the desktop: stacking order, snap grid, and
+# per-widget placement taken from the config (not the Settings UI).
+
+[desktop_widgets]
+enabled = false
+# When set, widget_order is the active widget list and stacking order.
+# widget_order = ["clock_main"]
+
+# [desktop_widgets.grid]
+# visible        = true
+# cell_size      = 16
+# major_interval        = 4
+# center_guides_visible = false
+# snap_to_center        = true
+
+# [desktop_widgets.widget.clock_main]
+# type     = "clock"
+# output   = "DP-1"
+# cx       = 960.0
+# cy       = 540.0
+# scale    = 1.5
+# rotation = 0.0
+
+# [desktop_widgets.widget.clock_main.settings]
+# format = "{:%H:%M}"
+# background_opacity = 0.8

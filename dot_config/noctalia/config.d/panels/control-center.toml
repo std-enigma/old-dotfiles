@@ -1,0 +1,37 @@
+# ── Control center ────────────────────────────────────────────────────────────
+# [control_center] · [control_center.calendar] · [control_center.media]
+# [[control_center.shortcuts]]
+#
+# Dashboard avatar ring, calendar tab, media tab, and shortcut buttons.
+
+[control_center]
+show_avatar_border          = true          # disable to hide the accent ring around the avatar
+
+# Calendar tab of the control center.
+
+[control_center.calendar]
+show_events_card            = true
+show_week_numbers           = false         # ISO 8601 week numbers in the month grid
+
+# ── Weather ───────────────────────────────────────────────────────────────────
+
+# Media tab of the control center.
+
+[control_center.media]
+show_visualizer = true              # PipeWire audio visualizer beside the playback controls
+
+# Shortcut buttons shown on the right side of the dashboard (up to 6).
+# [[control_center.shortcuts]]
+# type = "wifi"
+# [[control_center.shortcuts]]
+# type = "bluetooth"
+# [[control_center.shortcuts]]
+# type = "nightlight"
+# [[control_center.shortcuts]]
+# type = "notification"
+# [[control_center.shortcuts]]
+# type = "wallpaper"
+# [[control_center.shortcuts]]
+# type = "screen_recorder"
+# [[control_center.shortcuts]]
+# type = "session"

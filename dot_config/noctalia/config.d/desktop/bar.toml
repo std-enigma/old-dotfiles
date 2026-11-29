@@ -1,0 +1,121 @@
+# ── Bar ───────────────────────────────────────────────────────────────────────
+# [bar.main] · [bar.main.dead_zone.*] · [bar.main.monitor.*] · [widget.*]
+#
+# Bar geometry, opacity, auto-hide, widget layout, per-monitor overrides,
+# and per-widget appearance overrides.
+
+[bar.main]
+layer              = "top"          # top | overlay | auto; auto uses overlay for attached panels and their closing transition
+position           = "top"          # top | bottom | left | right
+thickness          = 34
+background_opacity = 1.0
+compositor_blur    = true          # false stops compositor blur for this bar
+radius             = 12
+margin_ends        = 180
+margin_edge        = 10
+padding            = 14
+widget_spacing     = 6
+scale              = 1.0
+font_scale         = 1.0            # text-only scale multiplier across widgets
+shadow             = true
+auto_hide          = false
+# auto_hide_delay_ms = 0           # delay hiding after pointer leaves, 0 to 600000 ms (On mode only)
+# smart_auto_hide    = false       # show when the active workspace is empty; hide when it has windows
+# auto_hide_reserve_space = false  # with auto_hide/smart_auto_hide: reserve layout only while the bar is visible
+# show_on_workspace_switch = true   # with auto_hide: briefly reveal when the active workspace changes
+reserve_space      = true
+capsule            = false
+# capsule_fill     = "surface_container"
+# capsule_radius   = 8.0            # omit/blank in Settings for automatic pill radius; 0.0 = square
+# capsule_opacity  = 1.0
+# capsule_border   = "outline_variant"      # uncomment for a border on all widgets
+# capsule_border_width = 1.0        # outline thickness in pixels (0-8); needs capsule_border
+
+start  = ["launcher", "wallpaper", "workspaces"]
+center = ["clock"]
+end    = ["media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+# Commands for the bar margin outside widget sections (dead zone):
+# [bar.main.dead_zone.actions]
+# left = "panel-toggle launcher"
+# right = "panel-toggle control-center"
+# middle = "none"
+# scroll_up = "none"
+# scroll_down = "none"
+# Or let clicks on the dead zone pass through to the window below (dead zone actions then never fire):
+# [bar.main.dead_zone]
+# click_through = true
+
+# Per-monitor override example; only the fields you list are overridden:
+# [bar.main.monitor.dp1]
+# match           = "DP-1"
+# thickness       = 44
+# compositor_blur = false
+# [bar.main.monitor.dp1.dead_zone.actions]
+# left = "panel-toggle launcher"
+
+# Per-widget overrides — keys apply to the widget type in [bar.<name>.start|center|end].
+
+# [widget.launcher]
+# custom_image = "/path/to/image.png"
+# custom_image_colorize = false
+
+# [widget.control-center]
+# custom_image = "/path/to/image.png"
+# custom_image_colorize = false
+
+# [widget.notifications]
+# hide_when_no_unread = true
+
+# [widget.tray]
+# drawer = true
+# glyph_position = "before"           # before | after
+
+# [widget.network_rx]
+# network_speed_unit           = "mb" # auto | kb | mb
+# network_speed_compact        = true # show "1.2M" instead of "1.2 MB/s"
+# network_speed_decimal_places = 2    # compact precision from 0 to 3
+#
+# [widget.network_tx]
+# network_speed_unit           = "mb" # auto | kb | mb
+# network_speed_compact        = true # show "1.2M" instead of "1.2 MB/s"
+# network_speed_decimal_places = 2    # compact precision from 0 to 3
+
+# [widget.network]
+# vpn_status     = "replace"         # replace | both | hidden
+# show_label     = true
+# show_vpn_label = false             # replace: replaces network label; both: adds VPN label
+
+# [widget.volume.effects_profile_glyphs]
+# eq_desktop = "device-speaker"
+
+# [widget.keyboard_layout]
+# display                 = "short"    # "short" (e.g. "DE") or "full" (full layout name)
+# show_icon               = true
+# show_label              = true
+# hide_when_single_layout = false      # hide the widget when only one layout is configured
+# cycle_command           = ""         # custom command to cycle layouts (empty = compositor backend)
+# [widget.keyboard_layout.custom_labels]  # override display labels by exact layout name
+# "German (Neo 2)"        = "Neo2"
+# "English (US)"          = "EN"
+
+# [widget.lock_button]
+# type                = "custom_button"
+# glyph               = "lock"
+# tooltip             = "Lock screen"
+# command             = "noctalia msg session lock"
+# right_command       = ""
+# middle_command      = ""
+# scroll_up_command   = ""
+# scroll_down_command = ""
+#
+# [widget.clock]
+# format = "{:%H:%M}\n{:%d/%m}"
+# vertical_format = "{:%H\n%M}"
+# tooltip_format = "{:%A, %B %d, %Y}"
+# scale = 1.0                         # multiplies the bar scale for this widget only
+# font_scale = 1.0                    # multiplies text size for this widget only
+# custom_label = ""                   # optional text shown with the widget; shared by all bar widgets
+# show_glyph = true                   # set false to hide widget icon glyphs; plugin widgets included
+# font_weight = 700
+# interactive = false                 # pass clicks/scrolls through to the bar and disable hover/tooltips

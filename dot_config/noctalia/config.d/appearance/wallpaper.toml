@@ -1,0 +1,26 @@
+# ── Wallpaper ─────────────────────────────────────────────────────────────────
+# [wallpaper] · [wallpaper.default] · [wallpaper.automation]
+#
+# Fill mode, transition effects, monitor directories, and rotation automation.
+
+[wallpaper]
+enabled             = true
+fill_mode           = "crop"        # center | crop | fit | stretch | repeat | span
+fill_color          = ""            # optional fallback/fill color: prefer a color role token; fixed hex also works
+transition          = ["fade", "wipe", "disc", "stripes", "zoom", "honeycomb", "vortex", "pixel", "diamond", "golden", "melt", "crt"]
+transition_duration = 1500          # milliseconds
+edge_smoothness     = 0.3
+transition_on_startup = false       # animate the first wallpaper at shell startup (v4-style)
+sync_transitions      = true        # all monitors use the same transition effect per change
+directory           = ""              # empty = XDG Pictures directory
+directory_light     = ""            # optional day-mode directory
+directory_dark      = ""            # optional night-mode directory
+
+[wallpaper.default]
+path = ""                            # optional initial/default wallpaper path
+
+[wallpaper.automation]
+enabled                    = false
+interval_seconds           = 1800    # seconds between changes
+order                      = "random" # random | alphabetical
+recursive                  = true    # include subdirectories when picking random wallpapers

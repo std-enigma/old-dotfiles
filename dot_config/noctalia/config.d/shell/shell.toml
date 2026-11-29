@@ -1,0 +1,85 @@
+# ── Shell core ────────────────────────────────────────────────────────────────
+# [accessibility] · [shell] · [shell.screenshot] · [shell.privacy]
+# [shell.animation] · [shell.shadow] · [shell.panel]
+#
+# Global scale, fonts, clipboard, IPC/telemetry toggles, screenshot behavior,
+# privacy-indicator filters, animations, shadows, and floating-panel chrome.
+
+[accessibility]
+ui_scale              = 1.0
+font_scale            = 1.0
+high_contrast         = false
+
+[shell]
+corner_radius_scale   = 1.0          # 0 = square, 1 = default, 2 = extra rounded
+font_family           = ""           # empty = system font (GTK font-name), else sans-serif
+time_format           = "{:%H:%M}"  # default shell UI time format
+date_format           = "%A, %x"    # default shell UI date format
+offline_mode          = false        # block all outgoing HTTP when true
+# panel_anchor_bar   = "main"        # bar panels attach to without a source bar; omit = first enabled bar
+telemetry_enabled     = false        # send an anonymous startup ping
+niri_overview_type_to_launch_enabled = false # opt in to type-to-launch from niri overview
+polkit_colorize_icons = false       # tint identified application icons in authentication prompts
+screen_time_colorize_icons = false  # tint application icons in Screen Time
+polkit_agent          = false
+password_style        = "default"    # default | random
+readline_shortcuts    = false        # readline-style shortcuts in every text field (Ctrl+A = line start)
+settings_show_advanced = true        # show advanced settings by default in Settings
+settings_expand_all_groups = false   # expand every group on Settings pages by default
+# settings_window_translucent = false  # translucent settings window background
+show_location         = true         # hide weather location text in shell UI when false
+# app_icon_color      = "on_surface" # shared ColorSpec tint; enable colorize_icons per component
+clipboard_enabled     = true         # false disables clipboard panel, history, and compositor clipboard hooks
+clipboard_history_max_entries = 100 # unpinned history cap (10–10000); pinned entries are extra
+# A Wayland selection is served by the app that owns it, so it dies when that app exits.
+# With this on, the shell claims it back so the item stays pasteable. Caveat: a password
+# manager that clears the clipboard by exiting looks identical to any other app closing,
+# so its secret can be kept alive too. Apps advertising x-kde-passwordManagerHint are
+# already excluded; set this to false if you rely on one that does not.
+clipboard_keep_from_closed_apps = true # keep the last copied item pasteable after the app you copied it from closes
+clipboard_auto_paste  = "auto"       # off | auto | ctrl_v | ctrl_shift_v | shift_insert
+clipboard_image_action_command = ""  # image preview action: gimp {path}, or satty -f - via stdin
+# IPC example:
+# noctalia msg clipboard-clear
+shared_gl_context     = true         # startup-only; false isolates GPU contexts for broken drivers
+# lang                = "en"
+# avatar_path         = "~/Pictures/avatar.png"
+circular_avatar       = true         # launcher and Control Center avatars; false follows shell corner roundness
+
+[shell.screenshot]
+skip_annotate_on_copy_save = false  # Ctrl+C / Ctrl+S in the region overlay skip the annotation editor
+close_on_copy = true                # close the annotation editor after Copy or Ctrl+C succeeds
+close_on_save = true                # close the annotation editor after Save or Ctrl+S succeeds
+copy_on_close = false               # Closing the editor copies the annotated image first
+
+[shell.privacy]
+mic_filter_regex = ""                # microphone app names to ignore in privacy indicators and OSD
+cam_filter_regex = ""                # camera app names to ignore in privacy indicators and OSD
+screen_filter_regex = ""             # screen-sharing app names to ignore in privacy indicators and OSD
+
+[shell.animation]
+enabled = true
+speed   = 1.0                       # 0.5 = 2× slower, 2.0 = 2× faster
+
+[shell.shadow]
+direction = "down"                  # center, up, down, left, right, up_left, up_right, down_left, down_right
+alpha     = 0.55                    # multiplied by each component's background opacity
+
+[shell.panel]
+transparency_mode     = "solid"     # solid | soft | glass; controls floating-panel opacity and card translucency
+borders               = true        # panel shell outline and in-panel section cards
+border_color          = "outline_variant"   # floating panel outline color: theme role token or #RRGGBB
+border_width          = 1.0         # floating panel outline width in px, 0 hides the stroke
+shadow                = true        # cast the global [shell.shadow] from panel surfaces
+launcher_placement       = "floating" # attached | floating
+clipboard_placement      = "floating" # attached | floating
+control_center_placement = "attached" # attached | floating
+wallpaper_placement      = "attached" # attached | floating
+session_placement        = "attached" # attached | floating
+launcher_position        = "center"   # auto | center | top_left | … (floating only)
+clipboard_position       = "center"   # auto | center | top_left | … (floating only)
+open_near_click_control_center = false # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_launcher       = false # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_clipboard      = false # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_wallpaper      = false # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_session        = false # for attached/floating placement, follow the bar click instead of bar-center

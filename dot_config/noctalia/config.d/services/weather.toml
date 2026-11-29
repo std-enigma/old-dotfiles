@@ -1,0 +1,11 @@
+# ── Weather ───────────────────────────────────────────────────────────────────
+# [weather]
+#
+# Weather provider toggles and refresh rate. Coordinates come from location.toml.
+
+[weather]
+enabled         = false
+refresh_minutes = 30
+unit            = "celsius"         # celsius | fahrenheit
+effects         = true              # visual weather effects
+# Weather uses the coordinates resolved by [location] (see below).
